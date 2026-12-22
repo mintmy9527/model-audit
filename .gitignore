@@ -1,0 +1,5 @@
+/.venv/
+/deepseek-v4.json
+/.deepseek-v4.*
+/.model-audit-init.lock/
+__pycache__/

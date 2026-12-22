@@ -1,0 +1,16 @@
+{
+  "name": "model-audit",
+  "owner": {
+    "name": "mintmy9527"
+  },
+  "plugins": [
+    {
+      "name": "model-audit",
+      "source": "./",
+      "description": "检查模型接口的 token 计数与本地分词器的相容程度"
+    }
+  ],
+  "metadata": {
+    "description": "model-audit 的 Claude Code 插件源"
+  }
+}

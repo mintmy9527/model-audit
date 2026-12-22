@@ -1,0 +1,12 @@
+{
+  "name": "model-audit",
+  "version": "1.0.0",
+  "description": "检查模型接口的 token 计数与本地分词器的相容程度",
+  "repository": "https://github.com/mintmy9527/model-audit",
+  "skills": [
+    "."
+  ],
+  "author": {
+    "name": "mintmy9527"
+  }
+}
