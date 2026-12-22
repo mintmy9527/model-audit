@@ -6,19 +6,13 @@
 
 ### Claude Code 插件
 
-在 Claude Code 交互界面安装（Claude Code 2.1.337 或更新版本）。
-
-```text
-/plugin install https://github.com/mintmy9527/model-audit.git
-```
-
-也可在终端运行：
+在终端用仓库链接把插件装入 Claude Code（Claude Code 2.1.292 或更新版本）。
 
 ```sh
 claude plugin install model-audit --marketplace https://github.com/mintmy9527/model-audit.git
 ```
 
-插件安装后使用 `/model-audit:model-audit` 自测。首次运行会初始化依赖和分词器。插件更新可通过 Claude Code 的插件管理界面完成。
+安装后新开 Claude Code 会话，使用 `/model-audit:model-audit` 自测。首次运行会初始化依赖和分词器。插件更新可通过 Claude Code 的插件管理界面完成。
 
 ### 用户级 Skill
 
