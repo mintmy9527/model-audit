@@ -137,7 +137,10 @@ def main():
     p.add_argument('--file',type=Path)
     p.add_argument('--tokenizer',action='append',default=[],metavar='NAME=PATH')
     p.add_argument('--rounds',type=int,choices=[1,2,3,4,5],default=1)
+    p.add_argument('--save',type=Path)
     a=p.parse_args()
+    if a.save and (a.mode!='probe' or a.save.exists()):
+        p.error('--save 仅适用于 probe，需指定不存在的新文件')
     if a.mode=='setup':
         return setup()
     models={'DeepSeek-V4':load(DS)}
@@ -156,7 +159,12 @@ def main():
     else:
         call=target()
         rows=[call(s) for _ in range(a.rounds) for s in probes()]
-    print(json.dumps(dict(mode=a.mode,**report(rows,models)),ensure_ascii=False,indent=2))
+    result=report(rows,models)
+    if a.save:
+        with a.save.open('x',encoding='utf8') as f:
+            for r in rows:
+                print(json.dumps({k:r[k] for k in ('text','input_tokens')}),file=f)
+    print(json.dumps(dict(mode=a.mode,**result),ensure_ascii=False,indent=2))
 
 if __name__=='__main__':
     try:

@@ -101,3 +101,17 @@ claude
 每个候选计算远端输入计数减本地计数，以中位数消除固定开销，再比较绝对残差。MAE 越小越相容。只有一个候选时只能看拟合程度。within_one 表示残差不超过 1 的样本数，max_error 为最大残差。output_exact / output_n 表示输出精确匹配数及有效输出样本数。repeated 为额外重复次数，有重复时才解读 unstable_inputs。
 
 重复输入计数波动也可能来自网关模板变化。输出只有 OK 时区分度低，隐藏推理、结束符等会影响计数。脚本不保存提示、密钥或返回正文，控制台只打印汇总。未附豆包分词器。计数匹配无法排除中转重算或按任务分流，也不能据此断定真实模型或估算混用比例。候选接近时难以区分。异常时可在同格式、同版本官方接口重复同一轮比较。
+
+## 网关提示词检测
+
+    /model-audit diff before.json after.json
+    /model-audit probe 1 --save official.jsonl
+    /model-audit probe 1 --save relay.jsonl
+    /model-audit compare official.jsonl relay.jsonl
+
+两次 probe 分别在官方和中转配置下运行，合计 24 次请求。保持协议、模型版本及参数一致。compare 按 text 对齐，正数表示中转多计。固定差值不能证明注入。
+
+diff 使用同一请求转发前后的 JSON 请求体，支持 Anthropic Messages、OpenAI Chat 和 Responses 常见文本格式。只比较指令文本，忽略用户消息、工具、请求头。instructions 归入 system。相同角色的相邻块可能合并，复杂改写只提供一种可能的差分。输出可能含敏感内容，先脱敏。希望数据只留本地时，在安装目录直接运行以下命令，避免把结果发送给 Agent。
+
+    python3 scripts/prompts.py diff before.json after.json
+    python3 scripts/prompts.py compare official.jsonl relay.jsonl

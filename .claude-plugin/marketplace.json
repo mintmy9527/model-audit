@@ -7,7 +7,7 @@
     {
       "name": "model-audit",
       "source": "./",
-      "description": "检查模型接口的 token 计数与本地分词器的相容程度"
+      "description": "核对分词器与网关计数，提取转发前后新增的系统指令"
     }
   ],
   "metadata": {
